@@ -1,0 +1,211 @@
+/* Velmarra in Numbers — the Chief Statistician's Yearbook.
+   Palette: sea teal, pine, signal amber on warm paper. System fonts only.
+   Dense yearbook rhythm: the cover shows the audit strip, eight KPI cards
+   and a chart plus a table above the 800px fold. */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #f7f4ec;
+  color: #14232b;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+}
+a { color: #0b4a8f; }
+a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible {
+  outline: 3px solid #e9a23b;
+  outline-offset: 2px;
+}
+main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 4px 24px 32px;
+}
+h1 { font-size: 28px; line-height: 1.2; margin: 4px 0 2px; }
+h2 { font-size: 22px; margin: 14px 0 6px; border-bottom: 2px solid #0f4c5c; padding-bottom: 4px; }
+h3 { font-size: 18px; margin: 16px 0 6px; }
+.lede { font-size: 18px; margin: 0 0 4px; }
+.number { font-variant-numeric: tabular-nums; text-align: right; }
+.caption { font-size: 14px; color: #3d4f57; margin: 6px 0 0; }
+
+/* Masthead + navigation */
+.masthead { background: #0f4c5c; color: #fff; }
+.masthead-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 6px 24px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.roundel { width: 40px; height: 40px; flex: none; }
+.masthead-title { font-size: 21px; font-weight: 700; margin: 0; line-height: 1.2; }
+.masthead-tagline { font-size: 14px; margin: 0; color: #cfe3e8; }
+nav { background: #0b3a46; }
+nav ul {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+nav a {
+  display: block;
+  color: #fff;
+  text-decoration: none;
+  padding: 6px 8px;
+  font-size: 14px;
+}
+nav a:hover { text-decoration: underline; }
+nav a[aria-current="page"] { background: #f7f4ec; color: #0f4c5c; font-weight: 700; }
+#nav-toggle { display: none; }
+
+/* Audit strip (F6) */
+.audit-strip {
+  background: #fdf3dd;
+  border: 1px solid #e9a23b;
+  border-left: 6px solid #e9a23b;
+  padding: 5px 12px;
+  font-size: 14px;
+  font-weight: 700;
+  margin: 6px 0 4px;
+}
+
+/* KPI cards */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 8px 0;
+}
+.kpi-card {
+  background: #fff;
+  border: 1px solid #d8d2c2;
+  border-left: 4px solid #0f4c5c;
+  padding: 6px 8px;
+}
+.kpi-card h2 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #3d4f57;
+  margin: 0 0 2px;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.kpi-value { font-size: 28px; font-weight: 700; margin: 0; font-variant-numeric: tabular-nums; }
+.kpi-year { font-size: 14px; font-weight: 700; margin: 0; }
+.kpi-change, .kpi-note, .kpi-source { font-size: 13px; margin: 2px 0 0; color: #3d4f57; }
+.kpi-source { color: #5a6b73; font-size: 11px; }
+
+/* Two-column bands */
+.duo { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; align-items: start; }
+.duo h2 { margin-top: 6px; }
+.duo-link { margin: 4px 0; }
+
+/* Figures, callouts, Mara's notes */
+.figure { margin: 4px 0; }
+.figure-label { font-weight: 700; }
+.figure-value { font-weight: 700; font-variant-numeric: tabular-nums; }
+.figure-source { color: #5a6b73; font-size: 14px; }
+.callout {
+  background: #fff;
+  border: 1px solid #d8d2c2;
+  border-left: 4px solid #e9a23b;
+  padding: 6px 14px;
+  margin: 12px 0;
+}
+.mara {
+  border-left: 4px solid #e9a23b;
+  background: #fff;
+  margin: 8px 0;
+  padding: 6px 14px;
+  font-style: italic;
+}
+.mara p { margin: 0; }
+.mara cite { display: inline; font-style: normal; font-size: 14px; color: #3d4f57; }
+.dispute {
+  background: #fff;
+  border: 1px solid #d8d2c2;
+  padding: 4px 14px 10px;
+  margin: 12px 0;
+}
+.notice {
+  background: #fdf3dd;
+  border: 1px solid #e9a23b;
+  padding: 8px 12px;
+  font-weight: 700;
+}
+
+/* Charts */
+.chart svg { width: 100%; max-width: 640px; height: auto; display: block; }
+.chart { margin: 4px 0; }
+
+/* Tables */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; background: #fff; margin: 8px 0; }
+caption { text-align: left; font-weight: 700; font-size: 15px; padding: 4px 0; }
+th, td { border-bottom: 1px solid #d8d2c2; padding: 3px 8px; text-align: left; vertical-align: top; }
+th { background: #eef0e9; font-size: 15px; }
+td { font-size: 15px; }
+#regions-table th[data-sort] { cursor: pointer; }
+#regions-table tbody tr[data-region] { cursor: pointer; }
+#regions-table tbody tr:hover { background: #f2ede0; }
+
+/* Controls */
+button, select, input[type="search"] { font: inherit; }
+button {
+  background: #0f4c5c;
+  color: #fff;
+  border: none;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+button:hover { background: #0b3a46; }
+.toggle button { background: #fff; color: #0f4c5c; border: 1px solid #0f4c5c; margin-right: 8px; padding: 6px 12px; }
+.toggle button[aria-pressed="true"] { background: #0f4c5c; color: #fff; }
+select, input[type="search"] {
+  background: #fff;
+  border: 1px solid #8a97a0;
+  padding: 8px 10px;
+}
+input[type="search"] { width: 100%; max-width: 560px; }
+details { margin: 10px 0; }
+details pre {
+  background: #fff;
+  border: 1px solid #d8d2c2;
+  padding: 10px;
+  overflow-x: auto;
+  font-size: 13px;
+}
+#find-results ul { list-style: disc; }
+#find-results li { margin: 6px 0; }
+
+/* Footer */
+footer { background: #0f4c5c; color: #fff; padding: 16px 24px; }
+footer p { max-width: 1080px; margin: 6px auto; font-size: 14px; }
+footer a { color: #fff; }
+
+/* Phone: single column, collapsed nav */
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  main { padding: 8px 16px 24px; }
+  h1 { font-size: 25px; }
+  h2 { font-size: 20px; }
+  .kpi-grid { grid-template-columns: 1fr; }
+  .duo { grid-template-columns: 1fr; }
+  .masthead-title { font-size: 18px; }
+  #nav-toggle {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: #0b3a46;
+    padding: 10px 16px;
+  }
+  nav ul { display: none; flex-direction: column; padding: 0; }
+  nav.nav-open ul { display: flex; }
+  nav a { padding: 10px 16px; border-top: 1px solid #0f4c5c; }
+  .kpi-value { font-size: 28px; }
+}
